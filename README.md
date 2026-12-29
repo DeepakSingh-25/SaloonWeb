@@ -14,6 +14,8 @@ Open [http://127.0.0.1:4200/](http://127.0.0.1:4200/). For a production bundle, 
 
 ## Structure
 
+For Vercel hosting and the required separately hosted API, see [DEPLOYMENT.md](DEPLOYMENT.md).
+
 - `src/app/pages/`: Home, About, Services, Service Details, Products, Contact.
 - `src/app/shared/`: Brand, Header, Footer, Cart, Gallery, Service Card.
 - `src/app/data/catalogue.ts`: typed sample treatments and products.
