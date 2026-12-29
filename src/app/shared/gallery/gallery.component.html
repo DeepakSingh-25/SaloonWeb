@@ -1,0 +1,51 @@
+<section class="section gallery-section" id="gallery" aria-labelledby="gallery-heading">
+  <div class="container">
+    <div class="section-heading">
+      
+      <h2 id="gallery-heading">{{ site.text('gallery.title') }}</h2>
+      <p>{{ site.text('gallery.text') }}</p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filter inspiration gallery">
+      @for (filter of filters(); track filter) {
+        <button type="button" class="filter-btn"
+          [class.active]="activeFilter() === filter"
+          [attr.aria-pressed]="activeFilter() === filter"
+          (click)="filterBy(filter)">{{ filter === 'all' ? 'All moments' : filter }}</button>
+      }
+    </div>
+
+    <div class="gallery-grid" [class.is-filtered]="activeFilter() !== 'all'">
+      @for (photo of visiblePhotographs(); track photo.id) {
+        <button type="button" class="gallery-item" [class.gallery-tall]="photo.tall"
+          [attr.aria-label]="'View ' + photo.title"
+          (click)="openPhotograph(photo, $event)">
+          <img [src]="photo.source" [alt]="photo.alt" loading="lazy" width="600" [height]="photo.tall ? 900 : 500">
+          <span>{{ photo.title }} <i class="bi bi-plus-lg" aria-hidden="true"></i></span>
+        </button>
+      }
+    </div>
+    <p class="visually-hidden" aria-live="polite">{{ visiblePhotographs().length }} inspiration photographs shown.</p>
+    @if (site.text('gallery.note')) { <p class="fine-print text-center mt-4">{{ site.text('gallery.note') }}</p> }
+  </div>
+</section>
+
+<dialog #lightbox class="gallery-lightbox" aria-label="Beauty gallery photograph"
+  (keydown)="onKeydown($event)" (click)="onBackdropClick($event)" (close)="onClosed()">
+  <button type="button" class="lightbox-close" aria-label="Close photograph" (click)="close()" autofocus>
+    <i class="bi bi-x-lg" aria-hidden="true"></i>
+  </button>
+  <button type="button" class="lightbox-prev" aria-label="Previous photograph"
+    [hidden]="visiblePhotographs().length < 2" (click)="move(-1)">
+    <i class="bi bi-arrow-left" aria-hidden="true"></i>
+  </button>
+  @if (currentPhotograph(); as photo) {
+    <figure>
+      <img [src]="photo.source" [alt]="photo.alt">
+      <figcaption aria-live="polite">{{ photo.title }} · {{ currentIndex() + 1 }} / {{ visiblePhotographs().length }}</figcaption>
+    </figure>
+  }
+  <button type="button" class="lightbox-next" aria-label="Next photograph"
+    [hidden]="visiblePhotographs().length < 2" (click)="move(1)">
+  </button>
+</dialog>

@@ -1,0 +1,31 @@
+<section class="page-hero" aria-labelledby="page-title"><div class="container"><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a routerLink="/">Home</a></li><li class="breadcrumb-item active" aria-current="page">The beauty edit</li></ol></nav><h1 id="page-title">{{ site.text('products.hero.title') }}</h1><p>{{ site.text('products.hero.text') }}</p></div></section>
+
+    <section class="section" aria-label="Products"><div class="container">
+      <div class="content-toolbar"><div class="filter-bar" role="group" aria-label="Filter products by category">
+  @for (category of categories(); track category.value) {
+    <button type="button" class="filter-btn" [class.active]="selectedCategory() === category.value" [attr.data-product-filter]="category.value" [attr.aria-pressed]="selectedCategory() === category.value" (click)="selectedCategory.set(category.value)">{{ category.label }}</button>
+  }
+</div><p class="fine-print mb-0" id="product-count" role="status" aria-live="polite">{{ visibleProducts().length }} {{ visibleProducts().length === 1 ? 'product' : 'products' }}</p></div>
+      @if (catalog.state() === 'error') { <p class="demo-note" role="alert">Products are unavailable right now. Please try again later.</p> }
+      @else if (catalog.state() === 'loading') { <p class="fine-print" role="status">Loading products…</p> }
+      @else if (!catalog.products().length) { <p class="fine-print">No products are listed right now.</p> }
+      <div class="row g-4" id="product-grid">
+  @for (product of visibleProducts(); track product.id) {
+    <div class="col-sm-6 col-lg-3">
+      <article class="product-card h-100">
+        <div class="card-image"><img [src]="product.image" [alt]="product.name" width="600" height="700" loading="lazy"><span class="product-category">{{ product.category }}</span></div>
+        <div class="card-body"><p class="product-size">{{ product.size }}</p><h3>{{ product.name }}</h3><p>{{ product.description }}</p>
+          <div class="card-actions"><span class="card-price">{{ product.price | currency:'INR':'symbol':'1.0-2' }}</span><button class="btn btn-outline-brand" type="button" [attr.data-add-product]="product.id" [attr.aria-label]="'Add to bag: ' + product.name" (click)="cart.add(product.id)"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add to bag</button></div>
+        </div>
+      </article>
+    </div>
+  }
+</div>
+      
+      @if (site.text('products.note')) { <p class="demo-note keep-lines mt-4">{{ site.text('products.note') }}</p> }
+    </div></section>
+
+    <section class="section section-soft" aria-labelledby="ritual-heading"><div class="container editorial-grid"><div class="about-collage"><img class="about-main-image" [src]="site.image('products.help.image1')" alt="A thoughtfully arranged collection of skincare products" width="850" height="1000" loading="lazy"><img class="about-detail-image" [src]="site.image('products.help.image2')" alt="A beauty serum ready for a daily skincare ritual" width="500" height="650" loading="lazy"></div><div class="editorial-copy"><h2 id="ritual-heading">{{ site.text('products.help.title') }}</h2><p class="intro-text">{{ site.text('products.help.intro') }}</p>@for (line of site.lines('products.help.text'); track $index) { <p>{{ line }}</p> }<a class="text-link" routerLink="/contact" [queryParams]="{ service: 'consultation' }" fragment="appointment">Book a consultation</a></div></div></section>
+
+    <section class="section" aria-label="Shopping information"><div class="container"><div class="row g-4"><div class="col-md-4"><article class="feature-card"><i class="bi bi-bag-heart" aria-hidden="true"></i><div><h3>{{ site.text('products.info.1.title') }}</h3><p>{{ site.text('products.info.1.text') }}</p></div></article></div><div class="col-md-4"><article class="feature-card"><i class="bi bi-flower2" aria-hidden="true"></i><div><h3>{{ site.text('products.info.2.title') }}</h3><p>{{ site.text('products.info.2.text') }}</p></div></article></div><div class="col-md-4"><article class="feature-card"><i class="bi bi-chat-heart" aria-hidden="true"></i><div><h3>{{ site.text('products.info.3.title') }}</h3><p>{{ site.text('products.info.3.text') }}</p></div></article></div></div></div></section>
+    <section class="appointment-cta"><div class="container cta-inner"><i class="bi bi-flower1 cta-flower" aria-hidden="true"></i><h2>{{ site.text('products.cta.title') }}</h2><p>{{ site.text('products.cta.text') }}</p><a class="btn btn-brand" routerLink="/contact" fragment="appointment">Book appointment</a></div></section>

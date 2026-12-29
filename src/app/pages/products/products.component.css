@@ -1,0 +1,10 @@
+:host { display: block; }
+.product-card { display: flex; flex-direction: column; }
+.product-card .card-body { display: flex; flex: 1; flex-direction: column; }
+.product-card .card-actions { margin-top: auto; }
+.product-card .card-price { white-space: nowrap; }
+.content-toolbar > .fine-print { white-space: nowrap; }
+
+@media (max-width: 575.98px) {
+  .product-card { display: grid; }
+}

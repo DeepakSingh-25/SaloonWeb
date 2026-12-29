@@ -1,0 +1,63 @@
+<section class="admin-page admin-workspace-page" aria-labelledby="collection-title"><div class="admin-workspace-inner">
+  <div class="admin-workspace-heading"><div><h1 id="collection-title">{{ config.title }}</h1><p>{{ config.intro }}</p></div><a class="admin-preview-link" [routerLink]="config.link" [fragment]="config.fragment" target="_blank" rel="noopener noreferrer">View on website <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></div>
+  <div class="admin-service-summary"><span><strong>{{ visibleCount() }}</strong> on the website</span><span><strong>{{ rows().length - visibleCount() }}</strong> hidden</span><span><strong>{{ rows().length }}</strong> in total</span></div>
+  <div class="admin-offer-toolbar">
+    <label class="admin-search"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Search {{ config.items }}</span><input type="search" [value]="search()" (input)="search.set($any($event.target).value)" [placeholder]="'Search ' + config.items" autocomplete="off"></label>
+    <div class="admin-view-toggle" role="group" aria-label="Display as"><button type="button" [class.is-active]="viewMode() === 'grid'" [attr.aria-pressed]="viewMode() === 'grid'" (click)="viewMode.set('grid')"><i class="bi bi-grid-3x2-gap" aria-hidden="true"></i> Grid</button><button type="button" [class.is-active]="viewMode() === 'list'" [attr.aria-pressed]="viewMode() === 'list'" (click)="viewMode.set('list')"><i class="bi bi-list-ul" aria-hidden="true"></i> List</button></div>
+    <button class="admin-offer-add" type="button" (click)="add()"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add {{ config.item }}</button>
+  </div>
+  <div class="admin-filter-row" role="group" aria-label="Filter by category">
+    <button type="button" [class.is-active]="group() === 'all'" [attr.aria-pressed]="group() === 'all'" (click)="group.set('all')">All {{ config.items }}</button>
+    @for (item of groups(); track item) { <button type="button" [class.is-active]="group() === item" [attr.aria-pressed]="group() === item" (click)="group.set(item)">{{ item }}</button> }
+  </div>
+  @if (error()) { <div class="admin-service-message" role="alert">{{ error() }} <button type="button" (click)="load()">Try again</button></div> }
+  @if (loading()) { <p class="admin-service-message" role="status">Loading {{ config.items }}…</p> }
+  @if (editingId()) {
+    <form class="admin-offer-editor" novalidate (submit)="$event.preventDefault(); save()">
+      <div class="admin-offer-editor-heading"><h2>{{ editingId() === 'new' ? 'Add ' + config.item : 'Edit ' + config.item }}</h2><button type="button" (click)="cancel()" [disabled]="saving()" aria-label="Close editor"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>
+      <div class="admin-offer-fields">
+        <div class="admin-offer-wide"><app-admin-image-picker [value]="$any(draft()['imageKey'])" (picked)="setValue('imageKey', $event)" /></div>
+        @for (field of config.fields; track field.key) {
+          <label [class.admin-offer-wide]="field.wide">{{ field.label }}
+            @if (field.type === 'area' || field.type === 'lines') { <textarea [value]="$any(draft()[field.key])" (input)="setText(field.key, $event)" [attr.maxlength]="field.max" [rows]="field.key === 'description' ? 2 : 4"></textarea> }
+            @else if (field.type === 'number') { <input type="number" [value]="$any(draft()[field.key])" (input)="setText(field.key, $event)" [min]="field.min ?? 0" [max]="field.max" [step]="field.step ?? 1"> }
+            @else { <input type="text" [value]="$any(draft()[field.key])" (input)="setText(field.key, $event)" [attr.maxlength]="field.max" [attr.list]="field.suggest ? 'collection-groups' : null" autocomplete="off"> }
+          </label>
+        }
+      </div>
+      <datalist id="collection-groups">@for (item of groups(); track item) { <option [value]="item"></option> }</datalist>
+      <label class="admin-offer-switch"><input type="checkbox" [checked]="draft()[config.visibleKey]" (change)="setFlag(config.visibleKey, $event)"><span><strong>{{ config.visibleLabel }}</strong><small>{{ config.visibleHelp }}</small></span></label>
+      @if (config.flag; as flag) { <label class="admin-offer-switch"><input type="checkbox" [checked]="draft()[flag.key]" (change)="setFlag(flag.key, $event)"><span><strong>{{ flag.label }}</strong><small>{{ flag.help }}</small></span></label> }
+      @if (saveError()) { <p class="admin-service-error" role="alert">{{ saveError() }}</p> }
+      <div class="admin-offer-form-actions"><button type="button" (click)="cancel()" [disabled]="saving()">Cancel</button><button type="submit" [disabled]="saving()">{{ saving() ? 'Saving…' : editingId() === 'new' ? 'Add ' + config.item : 'Save changes' }}</button></div>
+    </form>
+  }
+  @if (!loading() && !error()) {
+    <p class="admin-result-count" role="status">{{ shown().length }} of {{ rows().length }} {{ config.items }} shown</p>
+    <div class="admin-catalog-grid" [class.is-list]="viewMode() === 'list'">
+      @for (row of shown(); track row.id) {
+        <article class="admin-catalog-card admin-service-card" [class.is-unavailable]="!row[config.visibleKey]">
+          <img [src]="url($any(row['imageKey']))" [alt]="name(row)" loading="lazy">
+          <div class="admin-catalog-copy">
+            <span class="admin-catalog-category">{{ row[config.groupKey] }}</span>
+            <div class="admin-service-title"><h2>{{ name(row) }}</h2><span class="admin-service-badge" [class.is-off]="!row[config.visibleKey]">{{ row[config.visibleKey] ? 'On website' : 'Hidden' }}</span></div>
+            @if (row['description']) { <p>{{ row['description'] }}</p> }
+            @if (details(row)) { <div class="admin-catalog-meta"><strong>{{ details(row) }}</strong></div> }
+            <div class="admin-service-actions">
+              @if (confirmingId() === row.id) {
+                <strong class="admin-delete-question">Delete this {{ config.item }}?</strong>
+                <span class="admin-delete-buttons"><button type="button" (click)="confirmingId.set(null)">Keep</button><button type="button" class="is-danger" (click)="remove(row.id)">Delete</button></span>
+              } @else {
+                <button type="button" (click)="edit(row)" [attr.aria-label]="'Edit ' + name(row)"><i class="bi bi-pencil-square" aria-hidden="true"></i> Edit</button>
+                @if (savedId() === row.id) { <span role="status">Saved</span> }
+                <button type="button" (click)="askDelete(row.id)" [attr.aria-label]="'Delete ' + name(row)"><i class="bi bi-trash3" aria-hidden="true"></i> Delete</button>
+              }
+            </div>
+            @if (confirmingId() === row.id && deleteError()) { <p class="admin-service-error" role="alert">{{ deleteError() }}</p> }
+          </div>
+        </article>
+      }
+    </div>
+    @if (!shown().length) { <div class="admin-empty"><h2>No {{ config.items }} found</h2><p>{{ rows().length ? 'Try another search or category.' : 'Add your first ' + config.item + ' to get started.' }}</p></div> }
+  }
+</div></section>

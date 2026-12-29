@@ -1,0 +1,6 @@
+:host { display: block; }
+.detail-summary .btn { margin-top: 4px; }
+.detail-image { background: var(--blush); }
+.detail-meta > div { min-width: 110px; }
+#service-not-found a { text-underline-offset: 3px; }
+.process-list li:last-child { border-bottom: 0; }

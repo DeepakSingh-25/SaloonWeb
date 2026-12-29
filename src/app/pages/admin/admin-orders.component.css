@@ -1,0 +1,13 @@
+.admin-request-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); align-items: start; }
+.order-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; padding: 1rem 1rem 0; }
+.order-head h3 { margin: 0; font-family: var(--sans); font-size: .95rem; font-weight: 600; overflow-wrap: anywhere; }
+.order-head small { display: block; color: #786b73; font-size: .75rem; }
+.order-head .admin-status { position: static; flex-shrink: 0; }
+.order-items { margin: 0; padding: 0; list-style: none; font-size: .8rem; }
+.order-items li { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid #f0e6e9; }
+.order-items li span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.order-items small { display: block; color: #786b73; font-size: .75rem; }
+.order-items .order-total { border: 0; font-weight: 600; }
+.admin-request-details { min-height: 0; }
+.admin-request-notes p { white-space: pre-line; }
+.admin-editor-fields { grid-template-columns: 1fr; }

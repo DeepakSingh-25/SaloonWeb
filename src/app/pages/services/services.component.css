@@ -1,0 +1,9 @@
+:host { display: block; }
+#pricing { scroll-margin-top: 120px; }
+.service-faq details { border-bottom: 1px solid var(--line); }
+.service-faq summary { cursor: pointer; padding: 21px 28px 21px 0; font-size:14px; font-weight: 500; line-height: 1.7; position: relative; list-style: none; }
+.service-faq summary::-webkit-details-marker { display: none; }
+.service-faq summary::after { content: '+'; position: absolute; right: 2px; top: 18px; font-size: 20px; color: var(--rose-dark); }
+.service-faq details[open] summary::after { content: '−'; }
+.service-faq details > p { font-size:14px; line-height: 1.9; padding-bottom: 23px; margin: 0; }
+.empty-state > i { color: var(--rose); }

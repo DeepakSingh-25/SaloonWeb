@@ -1,0 +1,38 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "cli": {"analytics": false},
+  "projects": {
+    "roselle": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "schematics": {"@schematics/angular:component": {"style": "css", "inlineTemplate": false, "inlineStyle": false, "type": "component"}},
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/roselle",
+            "index": "src/index.html",
+            "browser": "src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "assets": [{"glob": "**/*", "input": "public"}],
+            "styles": ["public/assets/vendor/bootstrap.min.css", "public/assets/vendor/bootstrap-icons.min.css", "public/assets/vendor/fonts.css", "src/styles.css", "src/responsive.css"]
+          },
+          "configurations": {
+            "production": {"budgets": [{"type": "initial", "maximumWarning": "850kB", "maximumError": "1.2MB"}, {"type": "anyComponentStyle", "maximumWarning": "24kB", "maximumError": "50kB"}], "outputHashing": "all"},
+            "development": {"optimization": false, "extractLicenses": false, "sourceMap": true}
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {"production": {"buildTarget": "roselle:build:production"}, "development": {"buildTarget": "roselle:build:development"}},
+          "defaultConfiguration": "development"
+        }
+      }
+    }
+  }
+}

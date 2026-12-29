@@ -1,0 +1,31 @@
+<section class="admin-page admin-workspace-page" aria-labelledby="admin-offers-title"><div class="admin-workspace-inner">
+  <div class="admin-workspace-heading"><div><h1 id="admin-offers-title">Your special offers.</h1><p>Create and update the offers featured on your website. Dates follow India time.</p></div><a class="admin-preview-link" routerLink="/" fragment="offers" target="_blank" rel="noopener noreferrer">View live offers <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+  <div class="admin-service-summary"><span><strong>{{ liveCount() }}</strong> live now</span><span><strong>{{ rows().length - liveCount() }}</strong> not live</span><span><strong>{{ rows().length }}</strong> total offers</span></div>
+  <div class="admin-offer-toolbar"><label class="admin-search"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Search offers</span><input type="search" [value]="search()" (input)="updateSearch($event)" placeholder="Search offers..." autocomplete="off"></label><button class="admin-offer-add" type="button" (click)="add()"><i class="bi bi-plus-lg" aria-hidden="true"></i> New offer</button></div>
+  @if (error()) { <div class="admin-service-message" role="alert">{{ error() }} <button type="button" (click)="load()">Retry</button></div> }
+  @if (loading()) { <p class="admin-service-message" role="status">Loading offers…</p> }
+  @if (editingId()) {
+    <form class="admin-offer-editor" (submit)="$event.preventDefault(); save()">
+      <div class="admin-offer-editor-heading"><div><p class="eyebrow">{{ editingId() === 'new' ? 'NEW OFFER' : 'EDIT OFFER' }}</p><h2>{{ editingId() === 'new' ? 'Create a new offer' : 'Update offer details' }}</h2></div><button type="button" (click)="cancel()" [disabled]="saving()" aria-label="Close offer editor"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>
+      <div class="admin-offer-fields"><label>Offer title<input type="text" [value]="draft().title" (input)="change('title', $event)" minlength="2" maxlength="120" required></label><label>Short label<input type="text" [value]="draft().eyebrow" (input)="change('eyebrow', $event)" minlength="2" maxlength="80" required></label>
+        <label class="admin-offer-wide">Offer details<textarea [value]="draft().description" (input)="change('description', $event)" minlength="5" maxlength="500" rows="3" required></textarea></label>
+        <div class="admin-offer-wide"><app-admin-image-picker [value]="draft().imageKey" (picked)="pickImage($event)" /></div>
+        <label>Display order<input type="number" [value]="draft().sortOrder" (input)="change('sortOrder', $event)" min="0" max="10000" step="1" required></label>
+        <label>Start date (optional)<input type="date" [value]="draft().startsOn ?? ''" (input)="change('startsOn', $event)"></label><label>End date (optional)<input type="date" [value]="draft().endsOn ?? ''" (input)="change('endsOn', $event)"></label>
+      </div>
+      <label class="admin-offer-switch"><input type="checkbox" [checked]="draft().isActive" (change)="changeActive($event)"><span><strong>Active</strong><small>The offer appears on the website only while active and within its date window.</small></span></label>
+      @if (saveError()) { <p class="admin-service-error" role="alert">{{ saveError() }}</p> }
+      <div class="admin-offer-form-actions"><button type="button" (click)="cancel()" [disabled]="saving()">Cancel</button><button type="submit" [disabled]="saving()">{{ saving() ? 'Saving…' : editingId() === 'new' ? 'Create offer' : 'Save changes' }}</button></div>
+    </form>
+  }
+  @if (!loading() && !error()) {
+    <p class="admin-result-count" role="status">{{ visible().length }} offers shown</p>
+    <div class="admin-offers-grid">@for (offer of visible(); track offer.id) {
+      <article class="admin-offer-card"><img [src]="url(offer.imageKey)" [alt]="offer.title" loading="lazy"><div class="admin-offer-copy"><div class="admin-offer-top"><span class="admin-catalog-category">{{ offer.eyebrow }}</span><span class="admin-offer-status" [class.is-live]="status(offer) === 'Live'">{{ status(offer) }}</span></div><h2>{{ offer.title }}</h2><p>{{ offer.description }}</p><div class="admin-offer-dates"><i class="bi bi-calendar3" aria-hidden="true"></i> {{ offer.startsOn || 'Any start date' }} – {{ offer.endsOn || 'No end date' }}</div><div class="admin-service-actions">
+        @if (confirmingId() === offer.id) { <strong class="admin-delete-question">Delete this offer?</strong><span class="admin-delete-buttons"><button type="button" (click)="confirmingId.set(null)">Keep</button><button type="button" class="is-danger" (click)="remove(offer.id)">Delete</button></span> }
+        @else { <button type="button" (click)="edit(offer)" [attr.aria-label]="'Edit ' + offer.title"><i class="bi bi-pencil-square" aria-hidden="true"></i> Edit</button>@if (savedId() === offer.id) { <span role="status">Saved</span> }<button type="button" (click)="askDelete(offer.id)" [attr.aria-label]="'Delete ' + offer.title"><i class="bi bi-trash3" aria-hidden="true"></i> Delete</button> }
+      </div>@if (confirmingId() === offer.id && deleteError()) { <p class="admin-service-error" role="alert">{{ deleteError() }}</p> }</div></article>
+    }</div>
+    @if (!visible().length) { <div class="admin-empty"><h2>No offers found</h2><p>{{ rows().length ? 'Try another search.' : 'Create your first offer to get started.' }}</p></div> }
+  }
+</div></section>

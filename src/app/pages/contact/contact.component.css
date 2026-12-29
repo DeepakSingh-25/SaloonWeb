@@ -1,0 +1,65 @@
+:host {
+  display: block;
+}
+
+.booking-layout > *,
+.form-panel,
+.contact-card {
+  min-width: 0;
+}
+
+.contact-card > .bi,
+.contact-card .d-flex > .bi {
+  color: var(--rose);
+  flex-shrink: 0;
+}
+
+.contact-card address,
+.summary-row dd {
+  overflow-wrap: anywhere;
+}
+
+.booking-summary [tabindex="-1"]:focus {
+  outline: none;
+}
+
+.booking-summary [tabindex="-1"]:focus-visible {
+  outline: 2px solid var(--rose-dark);
+  outline-offset: 6px;
+}
+
+.summary-row dd {
+  white-space: pre-wrap;
+}
+
+.form-control,
+.form-select {
+  min-height: 48px;
+}
+
+textarea.form-control {
+  resize: vertical;
+}
+
+.invalid-feedback {
+  line-height: 1.6;
+}
+
+.accordion-collapse[hidden],
+.booking-summary[hidden] {
+  display: none !important;
+}
+
+.accordion-button {
+  min-height: 60px;
+}
+
+@media (max-width: 575.98px) {
+  .booking-summary .btn {
+    width: 100%;
+  }
+
+  .contact-card .text-link {
+    gap: 10px;
+  }
+}

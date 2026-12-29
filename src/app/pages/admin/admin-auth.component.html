@@ -1,0 +1,24 @@
+<section class="admin-page section-soft">
+  <div class="container admin-auth-layout">
+    <div class="admin-intro">
+      <h1>Behind every beautiful visit, thoughtful care.</h1>
+      <p>Manage appointment requests in one calm, private space.</p>
+      <a routerLink="/" class="text-link">← Back to website</a>
+    </div>
+    <div class="admin-card">
+      <h2>Welcome back</h2>
+      <p class="muted">Sign in with your owner account to continue.</p>
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <label for="admin-email">Email address</label>
+        <input id="admin-email" class="form-control" formControlName="email" type="email" autocomplete="email" maxlength="254">
+        @if (form.controls.email.touched && form.controls.email.invalid) { <small role="alert">Enter a valid email address.</small> }
+        <label for="admin-password">Password</label>
+        <input id="admin-password" class="form-control" formControlName="password" type="password" autocomplete="current-password" minlength="12">
+        @if (form.controls.password.touched && form.controls.password.invalid) { <small role="alert">Use at least 12 characters.</small> }
+        @if (error()) { <p class="admin-error" role="alert">{{ error() }}</p> }
+        <button class="btn btn-brand w-100" type="submit" [disabled]="loading()">{{ loading() ? 'Please wait…' : 'Continue securely' }}</button>
+      </form>
+      <p class="admin-switch"><i class="bi bi-shield-lock" aria-hidden="true"></i> Owner access requires your six-digit security code.</p>
+    </div>
+  </div>
+</section>

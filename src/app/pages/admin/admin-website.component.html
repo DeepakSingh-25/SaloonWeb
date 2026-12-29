@@ -1,0 +1,33 @@
+<section class="admin-page admin-workspace-page" aria-labelledby="website-title"><div class="admin-workspace-inner">
+  <div class="admin-workspace-heading"><div><h1 id="website-title">Website content</h1><p>Edit the words, photos and contact details on your public pages.</p></div><a class="admin-preview-link" [routerLink]="path()" target="_blank" rel="noopener noreferrer">View on website <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></div>
+  @if (error()) { <div class="admin-service-message" role="alert">{{ error() }} <button type="button" (click)="load()">Try again</button></div> }
+  @if (loading()) { <p class="admin-service-message" role="status">Loading website content…</p> }
+  @else if (!error()) {
+    <div class="admin-filter-row" role="group" aria-label="Choose a page to edit">
+      @for (item of pages(); track item) { <button type="button" [class.is-active]="page() === item" [attr.aria-pressed]="page() === item" (click)="page.set(item)">{{ item }}@if (pageChanges(item)) { <span> ({{ pageChanges(item) }} unsaved)</span> }</button> }
+    </div>
+    <form novalidate (submit)="$event.preventDefault(); save()">
+      @for (section of sections(); track section.title) {
+        <fieldset class="website-section"><legend>{{ section.title }}</legend>
+          <div class="admin-offer-fields">
+            @for (field of section.fields; track field.key) {
+              @if (field.kind === 'image') { <app-admin-image-picker [label]="field.label" [value]="value(field)" (picked)="change(field, $event)" /> }
+              @else {
+                <label [class.admin-offer-wide]="field.kind === 'lines'">{{ field.label }}{{ field.isRequired ? '' : ' (optional)' }}
+                  @if (field.kind === 'lines') { <textarea [value]="value(field)" (input)="onInput(field, $event)" [attr.maxlength]="field.maxLength" [rows]="field.maxLength > 1000 ? 6 : 3"></textarea> }
+                  @else if (field.kind === 'time') { <select (change)="onInput(field, $event)">@for (time of times; track time) { <option [value]="time" [selected]="time === value(field)">{{ time }}</option> }</select> }
+                  @else if (field.kind === 'day') { <select (change)="onInput(field, $event)"><option value="" [selected]="!value(field)">Open every day</option>@for (day of days; track day) { <option [value]="day" [selected]="day === value(field)">{{ day }}</option> }</select> }
+                  @else { <input [type]="field.kind === 'phone' ? 'tel' : field.kind" [value]="value(field)" (input)="onInput(field, $event)" [attr.maxlength]="field.maxLength" [placeholder]="field.kind === 'url' ? 'https://' : field.kind === 'phone' ? '+91 98765 43210' : ''" autocomplete="off"> }
+                </label>
+              }
+            }
+          </div>
+        </fieldset>
+      }
+      <div class="website-save">
+        <p role="status" [class.is-error]="saveError()">{{ saveError() || (saved() ? 'Saved. Your website is updated.' : changeCount() ? changeCount() + (changeCount() === 1 ? ' unsaved change' : ' unsaved changes') : 'No unsaved changes') }}</p>
+        <div class="admin-offer-form-actions"><button type="button" (click)="discard()" [disabled]="saving() || !changeCount()">Discard</button><button type="submit" [disabled]="saving() || !changeCount()">{{ saving() ? 'Saving…' : 'Save changes' }}</button></div>
+      </div>
+    </form>
+  }
+</div></section>

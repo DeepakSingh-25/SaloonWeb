@@ -1,0 +1,4 @@
+:host { display: block; }
+main { min-height: 60vh; }
+main:focus { outline: none; }
+app-header { display: block; position: sticky; top: 0; z-index: 1020; background: #fff; }

@@ -1,0 +1,9 @@
+:host { display: block; }
+.navbar > app-brand { margin-right: 16px; }
+.navbar-toggler { min-width: 44px; min-height: 44px; }
+@media (max-width: 991.98px) {
+  .navbar-collapse { flex-basis: 100%; }
+  .navbar-collapse:not(.show) { display: none; }
+  .navbar-collapse.show { display: block; }
+  .mobile-nav-actions { display: flex; align-items: center; }
+}

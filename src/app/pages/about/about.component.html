@@ -1,0 +1,74 @@
+<section class="page-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a routerLink="/">Home</a></li><li class="breadcrumb-item active" aria-current="page">Our story</li></ol></nav>
+        
+        <h1>{{ site.text('about.hero.title') }}</h1>
+        <p>{{ site.text('about.hero.text') }}</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="our-story-title">
+      <div class="container">
+        <div class="editorial-grid">
+          <div class="about-collage">
+            <img class="about-main-image" [src]="site.image('about.story.image1')" alt="A light-filled beauty salon with thoughtfully arranged styling stations" width="740" height="920" loading="lazy">
+            <img class="about-detail-image" [src]="site.image('about.story.image2')" alt="Hands applying a drop of skincare serum" width="380" height="440" loading="lazy">
+            
+          </div>
+          <div class="editorial-copy">
+            
+            <h2 id="our-story-title" class="keep-lines section-heading">{{ site.text('about.story.title') }}</h2>
+            @for (line of site.lines('about.story.text'); track $index) { <p>{{ line }}</p> }
+            <a class="btn btn-brand" routerLink="/services">Discover your treatment</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" aria-labelledby="philosophy-title">
+      <div class="container">
+        <div class="row align-items-end g-4 mb-5">
+          <div class="col-lg-6"><h2 class="keep-lines section-heading mb-0" id="philosophy-title">{{ site.text('about.values.title') }}</h2></div>
+          <div class="col-lg-5 offset-lg-1"><p class="mb-0">{{ site.text('about.values.text') }}</p></div>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4"><article class="feature-card flex-column h-100"><i class="bi bi-heart" aria-hidden="true"></i><h3>{{ site.text('about.values.1.title') }}</h3><p>{{ site.text('about.values.1.text') }}</p></article></div>
+          <div class="col-md-4"><article class="feature-card flex-column h-100"><i class="bi bi-brightness-high" aria-hidden="true"></i><h3>{{ site.text('about.values.2.title') }}</h3><p>{{ site.text('about.values.2.text') }}</p></article></div>
+          <div class="col-md-4"><article class="feature-card flex-column h-100"><i class="bi bi-flower1" aria-hidden="true"></i><h3>{{ site.text('about.values.3.title') }}</h3><p>{{ site.text('about.values.3.text') }}</p></article></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="experts-title">
+      <div class="container">
+        <div class="mb-5"><h2 class="section-heading" id="experts-title">{{ site.text('about.team.title') }}</h2><p>{{ site.text('about.team.text') }}</p>@if (site.text('about.team.note')) { <p class="demo-note">{{ site.text('about.team.note') }}</p> }</div>
+        <div class="row g-4">
+          @for (member of team(); track member.n) {
+          <div class="col-md-4"><article class="team-card h-100"><img class="team-photo" [src]="site.image('about.team.' + member.n + '.image')" [alt]="member.name" width="640" height="760" loading="lazy"><div class="team-copy"><p class="eyebrow">{{ member.role }}</p><h3>{{ member.name }}</h3><p>{{ member.text }}</p>@switch (member.n) { @case (1) { <a class="text-link" routerLink="/services" [queryParams]="{ category: 'hair' }">Explore hair rituals</a> } @case (2) { <a class="text-link" routerLink="/service-details" [queryParams]="{ service: 'bridal-makeup' }">Discover bridal beauty</a> } @case (3) { <a class="text-link" routerLink="/service-details" [queryParams]="{ service: 'facial-skincare' }">Find your glow</a> } @default { <a class="text-link" routerLink="/services">Explore our services</a> } }</div></article></div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6"><h2 class="keep-lines section-heading" id="experience-title">{{ site.text('about.visit.title') }}</h2><p>{{ site.text('about.visit.text') }}</p><div class="d-grid gap-4 mt-4"><div><h3 class="h4">1. {{ site.text('about.visit.1.title') }}</h3><p class="mb-0">{{ site.text('about.visit.1.text') }}</p></div><div><h3 class="h4">2. {{ site.text('about.visit.2.title') }}</h3><p class="mb-0">{{ site.text('about.visit.2.text') }}</p></div><div><h3 class="h4">3. {{ site.text('about.visit.3.title') }}</h3><p class="mb-0">{{ site.text('about.visit.3.text') }}</p></div></div></div>
+          <div class="col-lg-6"><img class="w-100 rounded-0" [src]="site.image('about.visit.image')" alt="A serene beauty studio interior designed for an unhurried visit" width="1000" height="900" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="trust-title">
+      <div class="container">
+        <div class="mb-5"><h2 id="trust-title" class="keep-lines section-heading">{{ site.text('about.trust.title') }}</h2></div>
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3"><article class="feature-card flex-column h-100"><i class="bi bi-chat-heart" aria-hidden="true"></i><h3>{{ site.text('about.trust.1.title') }}</h3><p>{{ site.text('about.trust.1.text') }}</p></article></div>
+          <div class="col-sm-6 col-lg-3"><article class="feature-card flex-column h-100"><i class="bi bi-droplet" aria-hidden="true"></i><h3>{{ site.text('about.trust.2.title') }}</h3><p>{{ site.text('about.trust.2.text') }}</p></article></div>
+          <div class="col-sm-6 col-lg-3"><article class="feature-card flex-column h-100"><i class="bi bi-shield-check" aria-hidden="true"></i><h3>{{ site.text('about.trust.3.title') }}</h3><p>{{ site.text('about.trust.3.text') }}</p></article></div>
+          <div class="col-sm-6 col-lg-3"><article class="feature-card flex-column h-100"><i class="bi bi-tags" aria-hidden="true"></i><h3>{{ site.text('about.trust.4.title') }}</h3><p>{{ site.text('about.trust.4.text') }}</p></article></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft text-center" aria-labelledby="about-cta-title"><div class="container"><i class="bi bi-flower1 fs-2" aria-hidden="true"></i><h2 id="about-cta-title" class="keep-lines section-heading">{{ site.text('about.cta.title') }}</h2><p>{{ site.text('about.cta.text') }}</p><div class="d-flex justify-content-center flex-wrap gap-3 mt-4"><a class="btn btn-brand" routerLink="/contact" fragment="appointment">Book an appointment</a><a class="btn btn-outline-brand" routerLink="/services">Explore our services</a></div></div></section>

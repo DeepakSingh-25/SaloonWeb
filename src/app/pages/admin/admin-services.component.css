@@ -1,0 +1,29 @@
+.admin-service-summary { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.2rem; }
+.admin-service-summary span { padding: .55rem .8rem; border: 1px solid #eadce2; border-radius: 8px; background: #fff; color: #765b68; font-size: .75rem; }
+.admin-service-summary strong { color: #8d2f56; font-size: .9rem; }
+.admin-service-title { display: flex; align-items: start; justify-content: space-between; gap: .5rem; }
+.admin-service-title h2 { flex: 1; }
+.admin-service-badge { flex: none; padding: .2rem .5rem; border-radius: 100px; background: #e8f7ef; color: #18794e; font-size: .75rem; font-weight: 700; }
+.admin-service-badge.is-off { background: #f4edf0; color: #795c68; }
+.admin-service-card.is-unavailable > img { filter: grayscale(.5); }
+.admin-service-actions { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-top: .8rem; }
+.admin-service-actions button { display: inline-flex; align-items: center; gap: .4rem; min-height: 34px; padding: .4rem .7rem; border: 1px solid #dfc8d2; border-radius: 7px; background: #fff; color: #8d2f56; font-size: .75rem; font-weight: 600; }
+.admin-service-actions span { color: #18794e; font-size: .75rem; }
+.admin-service-editor { display: grid; gap: .7rem; margin-top: 1rem; padding: .9rem; border: 1px solid #ecd9e1; border-radius: 9px; background: #fff9fb; }
+.admin-service-editor label { display: grid; gap: .3rem; color: #5d4652; font-size: .75rem; font-weight: 600; }
+.admin-service-editor input:not([type=checkbox]) { width: 100%; min-width: 0; min-height: 38px; padding: .4rem .55rem; border: 1px solid #decbd3; border-radius: 6px; background: #fff; color: #3e3037; font-size: .75rem; }
+.admin-service-input-row { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+.admin-service-editor .admin-service-availability { display: flex; align-items: center; gap: .5rem; }
+.admin-service-availability input { width: 16px; height: 16px; accent-color: #a53160; }
+.admin-service-help { margin: -.25rem 0 0; color: #89717d; font-size: .75rem; }
+.admin-service-error { margin: 0; color: #a12640; font-size: .75rem; }
+.admin-service-form-actions { display: flex; justify-content: flex-end; gap: .5rem; }
+.admin-service-form-actions button { min-height: 34px; padding: .4rem .7rem; border: 1px solid #dfcbd3; border-radius: 6px; background: #fff; color: #6e5662; font-size: .75rem; font-weight: 600; }
+.admin-service-form-actions button[type=submit] { border-color: #a53160; background: #a53160; color: #fff; }
+.admin-service-form-actions button:disabled { opacity: .5; }
+.admin-service-message { padding: .8rem 1rem; border: 1px solid #eadce2; border-radius: 8px; background: #fff; color: #6e5662; font-size: .75rem; }
+.admin-service-message button { margin-left: .5rem; border: 0; background: transparent; color: #8d2f56; font-weight: 700; }
+@media (max-width: 650px) { .admin-service-input-row { grid-template-columns: 1fr; } }
+.admin-service-actions button.is-danger { border-color: #a12640; background: #a12640; color: #fff; }
+.admin-delete-question { color: #7b2438; font-size: .75rem; }
+.admin-delete-buttons { display: flex; gap: .4rem; }

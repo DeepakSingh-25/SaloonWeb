@@ -1,0 +1,7 @@
+.website-section { min-width: 0; margin: 0 0 18px; padding: 8px 24px 24px; border: 1px solid #eadce2; border-radius: 14px; background: #fff; }
+.website-section legend { float: none; width: auto; margin: 0; padding: 0 8px; font-family: var(--serif); font-size: 22px; }
+.website-save { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 18px; border: 1px solid #eadce2; border-radius: 12px 12px 0 0; background: #fff; box-shadow: 0 -6px 20px #55243a14; }
+.website-save p { margin: 0; color: #6e5662; font-size: 13px; }
+.website-save p.is-error { color: #a12640; }
+.website-save .admin-offer-form-actions { flex: none; margin: 0; }
+@media (max-width: 560px) { .website-section { padding: 8px 14px 18px; } .website-save { align-items: stretch; flex-direction: column; gap: 8px; } }

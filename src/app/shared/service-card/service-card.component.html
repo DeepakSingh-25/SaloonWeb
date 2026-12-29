@@ -1,0 +1,15 @@
+<article class="service-card h-100">
+  <a class="card-image" routerLink="/service-details" [queryParams]="{ service: service().id }" [attr.aria-label]="'Explore ' + service().category + ': ' + service().name">
+    <img [src]="service().image" [alt]="service().alt" width="700" height="650" loading="lazy">
+    <span class="service-category">{{ service().category }}</span>
+  </a>
+  <div class="card-body">
+    <p class="card-meta"><i class="bi bi-clock" aria-hidden="true"></i> {{ service().duration }} minutes</p>
+    <h3><a routerLink="/service-details" [queryParams]="{ service: service().id }">{{ service().name }}</a></h3>
+    <p>{{ service().description }}</p>
+    <div class="card-actions">
+      <span class="card-price"><small>From</small> {{ service().price | currency:'INR':'symbol':'1.0-2' }}</span>
+      <a class="btn btn-outline-brand" routerLink="/contact" [queryParams]="{ service: service().id }" fragment="appointment">Book now</a>
+    </div>
+  </div>
+</article>

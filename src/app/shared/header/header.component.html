@@ -1,0 +1,20 @@
+<header class="site-header" [class.is-scrolled]="scrolled()">
+  <nav class="navbar navbar-expand-lg container" aria-label="Main navigation">
+    <app-brand />
+    <div class="mobile-nav-actions">
+      <button class="cart-toggle mobile-cart" type="button" (click)="cart.show()" [attr.aria-label]="'Open shopping bag, ' + cart.count() + ' items'"><i class="bi bi-bag" aria-hidden="true"></i><span class="cart-count" aria-hidden="true" [hidden]="cart.count() === 0">{{cart.count()}}</span></button>
+      <button class="navbar-toggler" type="button" (click)="toggleMenu()" aria-controls="main-navigation" [attr.aria-expanded]="expanded()" aria-label="Toggle navigation"><i class="bi bi-list" aria-hidden="true"></i></button>
+    </div>
+    <div class="collapse navbar-collapse" id="main-navigation" [class.show]="expanded()">
+      <ul class="navbar-nav mx-auto">
+        @for (link of links; track link.label) {
+          <li class="nav-item"><a class="nav-link" [routerLink]="link.path" [fragment]="link.fragment" routerLinkActive="active" [routerLinkActiveOptions]="activeOptions" ariaCurrentWhenActive="page" (click)="expanded.set(false)">{{link.label}}</a></li>
+        }
+      </ul>
+      <div class="header-actions">
+        <button class="cart-toggle desktop-cart" type="button" (click)="cart.show()" [attr.aria-label]="'Open shopping bag, ' + cart.count() + ' items'"><i class="bi bi-bag" aria-hidden="true"></i><span class="cart-count" [hidden]="cart.count() === 0" aria-hidden="true">{{cart.count()}}</span></button>
+        <a class="btn btn-brand header-book" routerLink="/contact" fragment="appointment">Book appointment</a>
+      </div>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,58 @@
+<section class="page-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a routerLink="/">Home</a></li><li class="breadcrumb-item active" aria-current="page">Contact &amp; appointments</li></ol></nav>
+        
+        <h1>{{ site.text('contact.hero.title') }}</h1>
+        <p>{{ site.text('contact.hero.text') }}</p>
+      </div>
+    </section>
+
+    <section class="section" id="appointment" aria-labelledby="appointment-title">
+      <div class="container">
+        <div class="booking-layout">
+          <div class="form-panel">
+            
+            <h2 class="section-heading" id="appointment-title">Your request</h2>
+            <p id="booking-demo-note">Fields marked * are required.</p>
+            @if (optionsError()) { <p role="alert">{{ optionsError() }}</p> }
+            <form id="appointment-form" [formGroup]="form" (ngSubmit)="previewRequest()" novalidate aria-describedby="booking-demo-note">
+              <div class="row g-4">
+                <div class="col-md-6"><label class="form-label" for="customer-name">Your name <span aria-hidden="true">*</span></label><input class="form-control" id="customer-name" name="customerName" formControlName="customerName" [class.is-invalid]="!!fieldError('customerName')" [attr.aria-invalid]="fieldError('customerName') ? 'true' : 'false'" (blur)="markTouched('customerName')" type="text" autocomplete="name" placeholder="e.g. Asha Sharma" required minlength="2" maxlength="100" aria-describedby="customer-name-error"><div class="invalid-feedback" id="customer-name-error">{{ fieldError('customerName') }}</div></div>
+                <div class="col-md-6"><label class="form-label" for="mobile">Mobile number <span aria-hidden="true">*</span></label><input class="form-control" id="mobile" name="mobile" formControlName="mobile" [class.is-invalid]="!!fieldError('mobile')" [attr.aria-invalid]="fieldError('mobile') ? 'true' : 'false'" (blur)="markTouched('mobile')" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your 10-digit mobile number" required maxlength="20" aria-describedby="mobile-error"><div class="invalid-feedback" id="mobile-error">{{ fieldError('mobile') }}</div></div>
+                <div class="col-12"><label class="form-label" for="email">Email address <span aria-hidden="true">*</span></label><input class="form-control" id="email" name="email" formControlName="email" [class.is-invalid]="!!fieldError('email')" [attr.aria-invalid]="fieldError('email') ? 'true' : 'false'" (blur)="markTouched('email')" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254" aria-describedby="email-error"><div class="invalid-feedback" id="email-error">{{ fieldError('email') }}</div></div>
+                <div class="col-12"><label class="form-label" for="service">Choose your treatment <span aria-hidden="true">*</span></label><select class="form-select" id="service" name="service" formControlName="service" [class.is-invalid]="!!fieldError('service')" [attr.aria-invalid]="fieldError('service') ? 'true' : 'false'" (blur)="markTouched('service')" required aria-describedby="service-error"><option value="">Choose a treatment</option>@for (treatment of treatments(); track treatment.value) {<option [value]="treatment.value">{{ treatment.label }}</option>}</select><div class="invalid-feedback" id="service-error">{{ fieldError('service') }}</div></div>
+                <div class="col-md-6"><label class="form-label" for="date">Preferred date <span aria-hidden="true">*</span></label><input class="form-control" id="date" name="date" formControlName="date" [class.is-invalid]="!!fieldError('date')" [attr.aria-invalid]="fieldError('date') ? 'true' : 'false'" (blur)="markTouched('date')" type="date" [min]="today()" required aria-describedby="date-error"><div class="invalid-feedback" id="date-error">{{ fieldError('date') }}</div></div>
+                <div class="col-md-6"><label class="form-label" for="time">Preferred time <span aria-hidden="true">*</span></label><select class="form-select" id="time" name="time" formControlName="time" [class.is-invalid]="!!fieldError('time')" [attr.aria-invalid]="fieldError('time') ? 'true' : 'false'" (blur)="markTouched('time')" required aria-describedby="time-error time-hint"><option value="">Choose a time</option>@for (slot of timeSlots(); track slot.value) {<option [value]="slot.value" [disabled]="isTimeUnavailable(slot.value)">{{ slot.label }}</option>}</select><div class="invalid-feedback" id="time-error">{{ fieldError('time') }}</div></div>
+                <div class="col-12"><p id="time-hint" class="small muted mb-0">Times shown are preferred arrival times, subject to availability. Studio time: India Standard Time.{{ closedDay() ? ' Closed on ' + closedDay() + 's.' : '' }}</p></div>
+                <div class="col-12"><label class="form-label" for="requirements">Anything else we should know? <span class="muted">(optional)</span></label><textarea class="form-control" id="requirements" name="requirements" formControlName="requirements" [class.is-invalid]="!!fieldError('requirements')" [attr.aria-invalid]="fieldError('requirements') ? 'true' : 'false'" (blur)="markTouched('requirements')" rows="4" maxlength="1000" placeholder="Your preferred look, occasion, or any special requirements…" aria-describedby="requirements-error"></textarea><div class="invalid-feedback" id="requirements-error">{{ fieldError('requirements') }}</div></div>
+                <div class="col-12"><button class="btn btn-brand w-100" type="submit" [disabled]="saving() || !!reference() || !!optionsError() || !treatments().length">{{ saving() ? 'Sending request…' : reference() ? 'Request received' : 'Send appointment request' }}</button><p class="small muted mt-3 mb-0">Your request will be saved and reviewed by the studio.</p></div>
+              </div>
+              <p id="booking-status" class="small mt-3 mb-0" role="status" aria-live="polite">{{ status() }}</p>
+            </form>
+            <section class="booking-summary mt-4" id="booking-summary" [hidden]="!summaryRows()" aria-labelledby="booking-summary-title"><h3 id="booking-summary-title" #summaryTitle tabindex="-1">Looking forward to a little self-care.</h3><p>Your request has been received. Your appointment is awaiting confirmation.</p><dl id="booking-summary-details">@for (row of summaryRows() ?? []; track row.label) {<div class="summary-row"><dt>{{ row.label }}</dt><dd>{{ row.value }}</dd></div>}</dl><a class="btn btn-outline-brand" id="booking-whatsapp" [href]="whatsappUrl()" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp" aria-hidden="true"></i> Share request on WhatsApp</a><p class="small muted mt-3 mb-0">{{ site.whatsappNumber() ? 'WhatsApp opens a chat with the studio.' : 'WhatsApp opens a recipient chooser. Select your salon contact yourself.' }}</p></section>
+          </div>
+
+          <aside id="visit" aria-label="Studio and contact information">
+            <div class="contact-card p-4 p-lg-5 border"><h2 class="h3">Visit the studio</h2>@if (site.text('contact.note')) { <p class="demo-note mb-4">{{ site.text('contact.note') }}</p> }<div class="d-flex gap-3 mb-4"><i class="bi bi-geo-alt fs-4" aria-hidden="true"></i><div><h3 class="h5">Address</h3><address class="mb-0 keep-lines">{{ site.text('contact.address') }}</address></div></div><div class="d-flex gap-3 mb-4"><i class="bi bi-telephone fs-4" aria-hidden="true"></i><div><h3 class="h5">Phone</h3><p class="mb-0"><a [href]="'tel:' + phoneDigits()">{{ site.text('contact.phone') }}</a></p></div></div><div class="d-flex gap-3 mb-4"><i class="bi bi-envelope fs-4" aria-hidden="true"></i><div><h3 class="h5">Email</h3><p class="mb-0"><a [href]="'mailto:' + site.text('contact.email')">{{ site.text('contact.email') }}</a></p></div></div><div class="d-flex gap-3"><i class="bi bi-clock fs-4" aria-hidden="true"></i><div><h3 class="h5">Opening hours</h3><p class="mb-0">{{ site.text('contact.hours') }}</p></div></div></div>
+            <div class="contact-card p-4 mt-4"><h3 class="h4">Prefer WhatsApp?</h3><p>{{ site.whatsappNumber() ? 'Send the studio a quick message.' : 'Prepare a quick message and choose the salon contact you want to reach.' }}</p><a class="text-link" [href]="site.whatsappLink('Hello, I would like to know more about your beauty treatments and appointment availability.')" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp" aria-hidden="true"></i> Start a WhatsApp message</a></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" aria-labelledby="find-us-title">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-4"><h2 class="section-heading" id="find-us-title">{{ site.text('contact.find.title') }}</h2><p>{{ site.text('contact.find.text') }}</p>@if (site.text('contact.map')) { <a class="btn btn-outline-brand" [href]="site.text('contact.map')" target="_blank" rel="noopener noreferrer">Open in Google Maps</a> }</div>
+          <div class="col-lg-8"><div class="map-placeholder" role="img" aria-label="Studio location"><i class="bi bi-geo-alt" aria-hidden="true"></i><h3>{{ site.text('brand.name') }}</h3><p>{{ site.text('contact.find.area') }}</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="row g-5"><div class="col-lg-5"><h2 class="section-heading" id="faq-title">{{ site.text('contact.faq.title') }}</h2><p>{{ site.text('contact.faq.text') }}</p></div><div class="col-lg-7"><div class="accordion" id="booking-faq">
+          @for (item of site.questions('contact.faq'); track $index; let i = $index) {<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" [class.collapsed]="openFaq() !== i" (click)="toggleFaq(i)" [attr.aria-expanded]="openFaq() === i" [attr.aria-controls]="'faq-' + i">{{ item.q }}</button></h3><div [id]="'faq-' + i" class="accordion-collapse" [hidden]="openFaq() !== i"><div class="accordion-body">{{ item.a }}</div></div></div>}
+        </div></div></div>
+      </div>
+    </section>

@@ -1,0 +1,10 @@
+<a class="skip-link" href="#main-content">Skip to content</a>
+@if (!isAdminRoute()) { <app-header id="site-header" /> }
+@if (site.missing() && !isAdminRoute()) { <p class="demo-note m-0 text-center" role="alert">The website could not load its content. Please refresh the page in a moment.</p> }
+<main id="main-content" #mainContent tabindex="-1"><router-outlet /></main>
+@if (!isAdminRoute()) {
+  <app-footer />
+  <app-cart />
+  <div class="toast-message" [class.is-visible]="cart.notice()" role="status" aria-live="polite">{{ cart.notice() }}</div>
+  <button class="back-to-top" type="button" aria-label="Back to top" [hidden]="!showBackToTop()" (click)="toTop()"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+}

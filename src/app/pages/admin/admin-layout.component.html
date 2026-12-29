@@ -1,0 +1,33 @@
+<div class="admin-shell" [class.is-collapsed]="sidebarCollapsed()" [class.is-mobile-open]="mobileSidebarOpen()">
+  <aside id="admin-navigation" class="admin-sidebar" aria-label="Admin navigation">
+    <a class="admin-sidebar-brand" routerLink="/admin/dashboard" aria-label="Roselle admin dashboard"><span class="admin-brand-mark"><i class="bi bi-flower1" aria-hidden="true"></i></span><span><strong>roselle<span class="admin-brand-dot">.</span></strong><small>STUDIO ADMIN</small></span></a>
+    <div class="admin-sidebar-group">
+      <p class="admin-sidebar-label">WORKSPACE</p>
+      <nav aria-label="Admin pages" class="admin-nav">
+        <a class="admin-sidebar-link" routerLink="/admin/dashboard" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}" ariaCurrentWhenActive="page" aria-label="Overview" title="Overview"><i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Overview</span></a>
+        <a class="admin-sidebar-link" routerLink="/admin/requests" routerLinkActive="is-active" ariaCurrentWhenActive="page" aria-label="Appointment requests" title="Appointment requests"><i class="bi bi-inbox" aria-hidden="true"></i><span>Appointment requests</span></a>
+        <a class="admin-sidebar-link" routerLink="/admin/orders" routerLinkActive="is-active" ariaCurrentWhenActive="page" aria-label="Orders" title="Orders"><i class="bi bi-bag" aria-hidden="true"></i><span>Orders</span></a>
+        <a class="admin-sidebar-link" routerLink="/admin/newsletter" routerLinkActive="is-active" ariaCurrentWhenActive="page" aria-label="Newsletter" title="Newsletter"><i class="bi bi-envelope" aria-hidden="true"></i><span>Newsletter</span></a>
+      </nav>
+      <p class="admin-sidebar-label admin-sidebar-label-later">WEBSITE</p>
+      <nav aria-label="Website pages" class="admin-nav">
+        <a class="admin-sidebar-link" routerLink="/admin/services" routerLinkActive="is-active" ariaCurrentWhenActive="page" aria-label="Services" title="Services"><i class="bi bi-scissors" aria-hidden="true"></i><span>Services</span></a>
+        <a class="admin-sidebar-link" routerLink="/admin/products" routerLinkActive="is-active" ariaCurrentWhenActive="page" aria-label="Products" title="Products"><i class="bi bi-bag-heart" aria-hidden="true"></i><span>Products</span></a>
+        <a class="admin-sidebar-link" routerLink="/admin/gallery" routerLinkActive="is-active" ariaCurrentWhenActive="page" aria-label="Gallery" title="Gallery"><i class="bi bi-images" aria-hidden="true"></i><span>Gallery</span></a>
+        <a class="admin-sidebar-link" routerLink="/admin/offers" routerLinkActive="is-active" ariaCurrentWhenActive="page" aria-label="Offers" title="Offers"><i class="bi bi-gift" aria-hidden="true"></i><span>Offers</span></a>
+        <a class="admin-sidebar-link" routerLink="/admin/website" routerLinkActive="is-active" ariaCurrentWhenActive="page" aria-label="Website content" title="Website content"><i class="bi bi-window" aria-hidden="true"></i><span>Website content</span></a>
+      </nav>
+    </div>
+    <div class="admin-sidebar-bottom">
+      <a class="admin-sidebar-link" routerLink="/" aria-label="View website" title="View website"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>View website</span></a>
+      <div class="admin-account"><span class="admin-avatar" aria-hidden="true">{{ profile()?.name?.charAt(0) || 'A' }}</span><span class="admin-account-name"><strong>{{ profile()?.name || 'Administrator' }}</strong><small>{{ profile()?.email }}</small></span></div>
+      <button class="admin-signout" type="button" (click)="signOut()" aria-label="Sign out" title="Sign out"><span><i class="bi bi-box-arrow-right" aria-hidden="true"></i><span class="admin-signout-label">Sign out</span></span><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </aside>
+  @if (mobileSidebarOpen()) { <button class="admin-drawer-backdrop" type="button" aria-label="Close navigation" (click)="closeMobileSidebar()"></button> }
+  <header class="admin-header"><div class="admin-header-leading"><button class="admin-sidebar-toggle" type="button" (click)="toggleSidebar()" [attr.aria-expanded]="mobileLayout() ? mobileSidebarOpen() : !sidebarCollapsed()" aria-controls="admin-navigation" [attr.aria-label]="mobileLayout() ? (mobileSidebarOpen() ? 'Close menu' : 'Open menu') : (sidebarCollapsed() ? 'Expand sidebar' : 'Collapse sidebar')" [title]="mobileLayout() ? (mobileSidebarOpen() ? 'Close menu' : 'Open menu') : (sidebarCollapsed() ? 'Expand sidebar' : 'Collapse sidebar')"><i class="bi bi-list" aria-hidden="true"></i></button><div class="admin-header-title"><span class="admin-header-kicker">ROSELLE STUDIO / ADMIN</span><strong>{{ currentPage() }}</strong></div></div><div class="admin-header-actions"><span class="admin-header-greeting">Hello, {{ profile()?.name || 'Administrator' }}</span><span class="admin-header-avatar" aria-hidden="true">{{ profile()?.name?.charAt(0) || 'A' }}</span></div></header>
+  <div class="admin-main">
+    @if (signOutError()) { <p class="admin-layout-error" role="alert">{{ signOutError() }}</p> }
+    <router-outlet />
+  </div>
+</div>

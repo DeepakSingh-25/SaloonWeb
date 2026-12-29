@@ -1,0 +1,12 @@
+:host { display: contents; }
+.cart-dialog { overscroll-behavior: contain; }
+.cart-line > div { min-width: 0; }
+.cart-line h3 { overflow-wrap: anywhere; }
+.cart-controls button { min-width: 32px; min-height: 32px; }
+.cart-close { min-width: 44px; min-height: 44px; }
+#cart-title:focus { outline: 0; }
+.order-form { display: grid; gap: 16px; padding: 22px 0; }
+.order-form .form-label { margin-bottom: 6px; }
+.order-back { width: 100%; min-height: 44px; margin-top: 8px; border: 0; background: transparent; color: var(--rose-dark); font-size: 14px; text-decoration: underline; }
+.order-error { margin: 0 0 15px; color: #a12640; font-size: 14px; }
+.cart-items:has(.order-form) { max-height: none; overflow: visible; }
