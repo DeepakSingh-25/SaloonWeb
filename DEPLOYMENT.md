@@ -9,11 +9,11 @@ to its PostgreSQL database and required production configuration.
 1. Import the frontend repository with its root directory set to this folder.
 2. Use the committed `vercel.json`: Angular framework, `npm run build`, and
    output directory `dist/roselle/browser`.
-3. Set `BACKEND_URL` in Vercel's environment variables for each environment that
-   needs the API (Production and, if used, Preview). Set it to the deployed API's
-   HTTPS origin, such as `https://api.your-domain.com`, without a trailing slash
-   or `/api` suffix. This example is not an actual deployed backend.
-4. Redeploy after configuring the environment variable.
+3. The API origin is configured as `https://saloon.doasp.net` in `vercel.json`.
+   Its Swagger UI is at `https://saloon.doasp.net/swagger/index.html`; the proxy
+   forwards to `/api/`, not to the Swagger UI. No `BACKEND_URL` variable is required.
+4. Commit and push the configuration to the branch deployed by Vercel, then
+   redeploy. Existing deployments do not pick up local configuration changes.
 
 The API route runs before the static-file and Angular page fallback routes.
 Requests for `/api/content`, products, services, uploaded images, bookings, and
@@ -23,7 +23,7 @@ and refreshes such as `/services` and `/admin/login` serve the Angular applicati
 
 `proxy.conf.json` is only used by the local Angular development server. Vercel
 cannot use `127.0.0.1:5107`, `localhost`, or a private LAN address to reach the
-backend on your computer. Setting `BACKEND_URL` does not deploy the backend.
+backend on your computer. The configured HTTPS API is hosted separately.
 Without a reachable backend, the frontend build can succeed while live content,
 catalogues, bookings, and admin features remain unavailable.
 

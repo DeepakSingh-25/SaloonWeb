@@ -6,8 +6,7 @@
   "routes": [
     {
       "src": "/api(?:/(.*))?",
-      "dest": "${BACKEND_URL}/api/$1",
-      "env": ["BACKEND_URL"]
+      "dest": "https://saloon.doasp.net/api/$1"
     },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/index.html" }
